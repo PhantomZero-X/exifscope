@@ -137,7 +137,8 @@ async function parseEntry(entry: FileEntry) {
         const idx = k.indexOf(':');
         const group = idx > 0 ? k.slice(0, idx) : 'File';
         const tag = idx > 0 ? k.slice(idx + 1) : k;
-        return { group, tag, value, raw: numericMap.get(k) ?? value, category: categoryOf(k.slice(0, k.lastIndexOf(':') > idx ? k.lastIndexOf(':') : idx)) };
+        const shown = tag === 'ExifToolVersion' && /^\d+(\.\d+)?$/.test(value) ? Number(value).toFixed(2) : value;
+        return { group, tag, value: shown, raw: numericMap.get(k) ?? value, category: categoryOf(k.slice(0, k.lastIndexOf(':') > idx ? k.lastIndexOf(':') : idx)) };
       });
     entry.json = human.data;
     entry.elapsedMs = Math.round(performance.now() - t0);
@@ -228,6 +229,7 @@ async function makeSample() {
       {
         'EXIF:Make': 'ExifScope', 'EXIF:Model': 'DemoCam X100',
         'EXIF:LensModel': '23mm f/2 WR', 'EXIF:DateTimeOriginal': dt,
+        'EXIF:ExifImageWidth': 1200, 'EXIF:ExifImageHeight': 800,
         'EXIF:ISO': 200, 'EXIF:FNumber': 2.8, 'EXIF:ExposureTime': '1/250',
         'EXIF:FocalLength': 23, 'EXIF:Artist': 'ExifScope Demo',
         'EXIF:Copyright': 'Demo — no rights reserved',
@@ -500,7 +502,7 @@ function renderResult() {
     <div>
       ${warningsHtml(e)}
       <div class="toolbar">
-        <div class="search"><input id="search" type="search" placeholder="Search tags and values…  (try: gps, serial, lens, jakarta)" value="${esc(search)}" autocomplete="off"><kbd>/</kbd></div>
+        <div class="search"><input id="search" type="search" placeholder="Search tags and values… (gps, serial, lens)" value="${esc(search)}" autocomplete="off"><kbd>/</kbd></div>
         <button class="btn small" id="toggleNumeric">${numericMode ? 'Human values' : 'Raw numeric (-n)'}</button>
         <button class="btn small" id="toggleRaw">${rawMode ? 'Grouped table' : 'Terminal output'}</button>
       </div>

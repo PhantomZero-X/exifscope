@@ -115,7 +115,7 @@ details.group summary .cat{margin-left:auto;font-size:11px;color:var(--faint);le
 table.tags{width:100%;border-collapse:collapse;font-size:13.5px}
 table.tags td{padding:8px 18px;border-top:1px solid var(--line);vertical-align:top}
 table.tags tr:hover td{background:var(--panel2)}
-td.tag{font-family:var(--mono);font-size:12.5px;color:var(--teal);width:250px;word-break:break-all}
+td.tag{font-family:var(--mono);font-size:12.5px;color:var(--teal);width:250px;overflow-wrap:anywhere}
 td.val{word-break:break-word;white-space:pre-wrap}
 td.val .bin{color:var(--faint);font-family:var(--mono);font-size:12px}
 td.copy{width:38px;text-align:right}
