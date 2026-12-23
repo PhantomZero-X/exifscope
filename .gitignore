@@ -1,0 +1,5 @@
+node_modules/
+dist/
+upstream-exiftool/
+*.local
+.DS_Store

@@ -1,0 +1,19 @@
+{
+  "name": "exifscope",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ExifScope \u2014 real ExifTool 13.70 in your browser (WebAssembly). Complete file metadata, zero uploads.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@colorhythm/exiftool-wasm": "1.0.15"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
+  }
+}
